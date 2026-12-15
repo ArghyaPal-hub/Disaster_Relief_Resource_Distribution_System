@@ -95,15 +95,9 @@ def calculate_priority(camp_name, resource):
     else:
         unmet_percentage = remaining * 100 / required
 
-    vulnerable_percentage = (
-        camp["vulnerable"] * 100 / camp["population"]
-    )
+    vulnerable_percentage = (camp["vulnerable"] * 100 / camp["population"])
 
-    priority = (
-        0.5 * camp["severity"]
-        + 0.3 * unmet_percentage
-        + 0.2 * vulnerable_percentage
-    )
+    priority = (0.5 * camp["severity"] + 0.3 * unmet_percentage + 0.2 * vulnerable_percentage)
 
     return priority
 
@@ -336,7 +330,6 @@ def distribute_supplies():
     print("\n--------------Distribution complete-----------------")
 
 
-# Initial road blockage
 block_road("D1", "C1")
 
 print("\nInitial stock replenishment:")
